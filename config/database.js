@@ -1,7 +1,7 @@
 const { CommandStartedEvent } = require('mongodb');
-const mongoose=require('mongoose')
+mongoose=require('mongoose')
 require ('dotenv').config();
-const dbConnect=()=>{
+exports.dbConnect=()=>{
     mongoose.connect(process.env.DATABASE_URL)
 
 .then(()=>{ console.log("succeflly connected")})
@@ -10,4 +10,4 @@ const dbConnect=()=>{
 });
 }
 
-module.exports=dbConnect
+//module.exports=dbConnect

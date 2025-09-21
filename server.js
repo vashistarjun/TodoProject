@@ -1,5 +1,5 @@
 require('dotenv').config();
-const { json } = require('body-parser');
+//const { json } = require('body-parser');
 const express=require('express')
 const app=express();
 const PORT=process.env.PORT || 3000;
@@ -10,12 +10,15 @@ app.listen(PORT,()=>{
 app.use(express.json());
 
 //import routes for Todo API
-const todoRoutes=require('./routes/todo')
+const Routes=require('./routes/todo')
 //mount the todo API routes
-app.use("/api/v1",todoRoutes);
+app.use("/api/v1",Routes);
+
+
+
 
 // connected to db
-const dbConnect=require('./config/database')
+const {dbConnect}=require('./config/database')
 dbConnect();
 
 //default route
